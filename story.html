@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>গল্প পড়ুন - গল্পকথা</title>
+  <meta name="description" content="বাংলা রোমান্টিক গল্প পড়ুন গল্পকথায়।">
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    #readingProgress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: var(--primary); z-index: 999;
+      width: 0%; transition: width 0.1s;
+    }
+  </style>
+</head>
+<body>
+<nav id="dynamicMenu" class="navbar"></nav>
+
+
+<div id="readingProgress"></div>
+
+<!-- Header Ad -->
+<div class="header-ad">
+  <div class="container">
+    <div class="ad-label">বিজ্ঞাপন</div>
+    <!-- Adsterra Banner Ad Code Start -->
+    <div class="ad-placeholder ad-728x90">
+      📢 Adsterra Banner Ad (728×90)
+    </div>
+    <!-- Adsterra Banner Ad Code End -->
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo">
+        <span class="logo-main">গল্পকথা</span>
+        <span class="logo-tagline">বাংলা রোমান্টিক গল্পের ঠিকানা</span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">হোম</a>
+        <a href="category.html">সকল গল্প</a>
+        <a href="category.html?cat=রোমান্টিক">রোমান্টিক</a>
+        <a href="category.html?cat=প্রথম প্রেম">প্রথম প্রেম</a>
+        <a href="category.html?cat=বিচ্ছেদ">বিচ্ছেদ</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-search" id="searchBtn">🔍</button>
+        <button class="btn-menu" id="menuBtn">☰</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="menuClose">✕</button>
+  <a href="index.html">🏠 হোম</a>
+  <a href="category.html">📚 সকল গল্প</a>
+  <a href="category.html?cat=রোমান্টিক">❤️ রোমান্টিক</a>
+  <a href="category.html?cat=প্রথম প্রেম">🌸 প্রথম প্রেম</a>
+</div>
+
+<!-- Search Modal -->
+<div class="search-modal" id="searchModal">
+  <div class="search-box">
+    <form id="searchForm">
+      <div class="search-input-wrap">
+        <input type="text" class="search-input" id="searchInput" placeholder="গল্প খুঁজুন...">
+        <button type="submit" class="search-submit">খুঁজুন</button>
+        <button type="button" class="search-close" id="searchClose">✕</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Main -->
+<main>
+  <div class="container">
+    <div class="story-page-layout">
+
+      <!-- Story Article -->
+      <div>
+        <!-- ======= ADSTERRA: Top of Article Ad ======= -->
+        <div class="in-content-ad" style="margin-bottom:24px;">
+          <div class="ad-label">বিজ্ঞাপন</div>
+          <!-- Adsterra Article Top Ad Code Start -->
+          <div class="ad-placeholder ad-728x90" style="margin:0 auto; max-width:100%;">
+            📢 Adsterra Article Top Ad (728×90)
+          </div>
+          <!-- Adsterra Article Top Ad Code End -->
+        </div>
+
+        <article class="story-article fade-up">
+          <div id="storyContent">
+            <!-- JS দিয়ে রেন্ডার হবে -->
+          </div>
+        </article>
+
+        <!-- ======= ADSTERRA: Mid-Article Ad ======= -->
+        <div class="in-content-ad">
+          <div class="ad-label">বিজ্ঞাপন</div>
+          <!-- Adsterra Mid-Article Ad Code Start -->
+          <div class="ad-placeholder ad-336x280" style="margin:0 auto;">
+            📢 Adsterra Mid-Article Ad (336×280)
+          </div>
+          <!-- Adsterra Mid-Article Ad Code End -->
+        </div>
+
+        <!-- Related Stories -->
+        <div class="related-section">
+          <div class="section-header">
+            <h2 class="section-title">আরও পড়ুন</h2>
+          </div>
+          <div class="related-grid stories-grid" id="relatedGrid"></div>
+        </div>
+
+        <!-- ======= ADSTERRA: After Related Stories Ad ======= -->
+        <div class="in-content-ad">
+          <div class="ad-label">বিজ্ঞাপন</div>
+          <!-- Adsterra Below Related Ad Code Start -->
+          <div class="ad-placeholder ad-728x90" style="margin:0 auto; max-width:100%;">
+            📢 Adsterra Below Related Ad (728×90)
+          </div>
+          <!-- Adsterra Below Related Ad Code End -->
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+
+        <!-- ======= ADSTERRA: Sidebar Ad ======= -->
+        <div class="sidebar-widget" style="padding:12px; text-align:center;">
+          <div class="ad-label">বিজ্ঞাপন</div>
+          <!-- Adsterra Sidebar Ad Code Start -->
+          <div class="ad-placeholder ad-300x250">
+            📢 Adsterra Sidebar Ad (300×250)
+          </div>
+          <!-- Adsterra Sidebar Ad Code End -->
+        </div>
+
+        <!-- Categories -->
+        <div class="sidebar-widget">
+          <h3 class="widget-title">বিভাগ</h3>
+          <div class="category-list" id="categoryWidget"></div>
+        </div>
+
+        <!-- Popular Stories -->
+        <div class="sidebar-widget">
+          <h3 class="widget-title">জনপ্রিয় গল্প</h3>
+          <div id="popularWidget"></div>
+        </div>
+
+        <!-- ======= ADSTERRA: Sticky Sidebar Ad ======= -->
+        <div class="sticky-ad">
+          <div class="sidebar-widget" style="padding:12px; text-align:center;">
+            <div class="ad-label">বিজ্ঞাপন</div>
+            <!-- Adsterra Sticky Ad Code Start -->
+            <div class="ad-placeholder ad-300x600">
+              📢 Adsterra Sticky Ad (300×600)
+            </div>
+            <!-- Adsterra Sticky Ad Code End -->
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div class="sidebar-widget">
+          <h3 class="widget-title">ট্যাগ</h3>
+          <div class="tags-cloud" id="tagsWidget"></div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-ad-strip">
+    <div class="container">
+      <div class="ad-label" style="color:rgba(255,255,255,0.4);">বিজ্ঞাপন</div>
+      <div class="ad-placeholder ad-728x90" style="margin:0 auto; opacity:0.6;">
+        📢 Adsterra Footer Ad (728×90)
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="site-logo">
+          <span class="logo-main">গল্পকথা</span>
+        </div>
+        <p>বাংলা রোমান্টিক গল্পের সেরা ঠিকানা।</p>
+      </div>
+      <div class="footer-col">
+        <h4>বিভাগ</h4>
+        <ul>
+          <li><a href="category.html?cat=রোমান্টিক">রোমান্টিক</a></li>
+          <li><a href="category.html?cat=প্রথম প্রেম">প্রথম প্রেম</a></li>
+          <li><a href="category.html?cat=বিচ্ছেদ">বিচ্ছেদ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>দ্রুত লিংক</h4>
+        <ul>
+          <li><a href="index.html">হোম</a></li>
+          <li><a href="category.html">সকল গল্প</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>আইনি</h4>
+        <ul>
+          <li><a href="#">গোপনীয়তা নীতি</a></li>
+          <li><a href="#">ব্যবহারের শর্ত</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ২০২৪ গল্পকথা। সকল অধিকার সংরক্ষিত।</span>
+      <span>ভালোবাসায় তৈরি ❤️</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/stories.js"></script>
+<script src="js/main.js"></script>
+
+<!-- Adsterra Popunder Ad -->
+<!-- আপনার Adsterra Popunder কোড এখানে -->
+
+<script src="js/menu.js"></script>
+</body>
+</html>
